@@ -7,7 +7,6 @@ use NewdichAuth\Authentication;
 use NewdichApp\Query\Login;
 use NewdichAuth\Authorization;
 
-//require_once $serverDir.$rootDir."/public/index.html";
 class Index{
     //annotations here
     public function generateDocsController($incomingData){
@@ -90,7 +89,7 @@ class Index{
             $newAuth = new Authentication();
 
             $auth = $newAuth->auth(
-                $newMiddleware->cleanData($incoming["user_email"]), 'user'
+                $newMiddleware->cleanData($incoming["email"]), 'user'
             );
 
             $authRes = json_decode($auth, true);
