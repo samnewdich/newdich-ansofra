@@ -2,25 +2,22 @@
 namespace NewdichMail;
 use NewdichSchema\Settings;
 
-class Mailersend
+class Resend
 {
-    private string $apiKey = Settings::MAILERSEND_API_KEY;
-    private string $endpoint = Settings::MAILERSEND_MAILING_ENDPOINT;
-    private string $mailgunmail = Settings::MAILERSEND_CUSTOMIZED_DOMAIN_EMAIL;
+    private string $apiKey = Settings::RESEND_API_KEY;
+    private string $endpoint = Settings::RESEND_MAILING_ENDPOINT;
+    private string $resendmail = Settings::RESEND_CUSTOMIZED_DOMAIN_EMAIL;
     private string $appname = Settings::APP_NAME;
 
-    public function send($recipient, $recipientName, $subject, $content){
+    public function send($recipient, $recipientName, $subject, $content)
+    {
         $payload = [
-            "from" => [
-                "email" => $this->mailgunmail,
-                "name"  => $this->appname
-            ],
+            "from" => "{$this->appname} <{$this->resendmail}>",
+
             "to" => [
-                [
-                    "email" => $recipient,
-                    "name"  => $recipientName
-                ]
+                "{$recipientName} <{$recipient}>"
             ],
+
             "subject" => $subject,
             "html" => $content
         ];
@@ -39,13 +36,15 @@ class Mailersend
         ]);
 
         $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $httpCode = curl_getinfo($ch, \CURLINFO_HTTP_CODE);
 
         if (curl_errno($ch)) {
+            $error = curl_error($ch);
             curl_close($ch);
+
             return json_encode([
                 "status" => "error",
-                "response" => curl_error($ch)
+                "response" => $error
             ], JSON_PRETTY_PRINT);
         }
 
@@ -58,4 +57,5 @@ class Mailersend
         ], JSON_PRETTY_PRINT);
     }
 }
+
 ?>

@@ -21,7 +21,8 @@
             "NewdichRoute\\":"route/",
             "NewdichSchema\\":"Schema/",
             "NewdichSrc\\":"src/",
-            "NewdichFiles\\":"Files"
+            "NewdichFiles\\":"Files",
+            "NewdichOpenApi\\":"OpenApi"
         }
     }
 }

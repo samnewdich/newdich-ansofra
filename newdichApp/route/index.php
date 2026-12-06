@@ -1,6 +1,12 @@
 <?php
 namespace NewdichRoute;
 use NewdichSchema\Settings;
+use NewdichDto\AnsofraDto;
+use OpenApi\Annotations as OA;
+use NewdichControllerApp\Index;
+use NewdichControllerSrc\IndexSrc;
+use NewdichFiles\Upload;
+use NewdichSchema\Settings;
 
 $serverDir = $_SERVER["DOCUMENT_ROOT"]; //server directory
 $docRoot = Settings::DOC_ROOT;
@@ -28,33 +34,84 @@ $usersArea = $docRoot . $rootDir ."/api"; //the area that users can access
 $adminArea = $docRoot . $rootDir ."/apiadmin"; //the area that only admin can access
 // let's say your root directory is /, your adminArea will be /apiadmin
 // if your root directory is /ecommerce, your adminArea will be /ecommerce/apiadmin
-//$appController = $serverDir.$rootDir."/Controller/App";
-//$srcController = $serverDir.$rootDir."/Controller/Src";
-$appController = "/../Controller/App";
-$srcController = "/../Controller/Src";
-if($url === $rootDir || $url === $rootDir . "/" || $url === $rootDir . "/index.html" || $url === $rootDir . "/index.php" || $url === $docRoot . $rootDir || $url === $docRoot . $rootDir . "/"){
-    require_once __DIR__ . "/../ansofra/public/index.html";
-    exit();
-}
-elseif($url === $usersArea || $url === $usersArea . "/"){
-    require_once __DIR__ . $appController."/AppLanding.php";
-    exit();
-}
-elseif($url === $adminArea."/run_migration"){
-    require_once __DIR__ . $srcController."/RunMigration.php";
-    exit();
-}
 
 
-// /api endpoints
-elseif($url === $docRoot . $rootDir . $usersArea."/register" || $url === $usersArea."/register"."/"){
-    require_once __DIR__ . $appController."/RegisterController.php";
-    exit;
-}
+class Route{
+    public function appController($route_calling, $others=""){
+        $eachController = new Index();
+        return $eachController->$route_calling($others);
+    }
+
+    public function srcController($route_calling, $others=""){
+        $eachController = new IndexSrc();
+        return $eachController->$route_calling($others);
+    }
 
 
-else{
-    require_once __DIR__ . "/.."."$rootDir/public/error/404.html";
-    exit();
+    
+    public function getIncoming()
+    {
+        $allowedOrigins = Settings::ALLOWED_ORIGINS;
+
+        $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+        if (in_array($origin, $allowedOrigins, true)) {
+            header("Access-Control-Allow-Origin: {$origin}");
+            header("Access-Control-Allow-Credentials: true");
+            header("Vary: Origin");
+        }
+
+        header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+
+        $method = $_SERVER['REQUEST_METHOD'];
+        if ($method === 'OPTIONS') {
+            http_response_code(204);
+            exit;
+        }
+
+        if ($method === 'GET') {
+            $incoming = $_GET;
+        } elseif (
+            $method === 'POST' ||
+            $method === 'PUT' ||
+            $method === 'PATCH' ||
+            $method === 'DELETE'
+        ) {
+            $incoming = json_decode(
+                file_get_contents("php://input"),
+                true
+            );
+            $incoming = is_array($incoming) ? $incoming : $_POST;
+        } elseif ($method === 'HEAD') {
+            $incoming = [];
+        } else {
+            http_response_code(405);
+            echo json_encode([
+                "status" => "failed",
+                "response" => "Method not allowed"
+            ], JSON_PRETTY_PRINT);
+            exit;
+        }
+
+        return $incoming;
+    }
+
+
+
+    public function uploadFile(){
+        header('Content-Type: application/json');
+        //$incoming = $_POST ?? ''; //This is for other data that comes alongside the file(s)
+        $files = $_FILES["name_you_used_in_frontend"] ?? null;
+        $newUpload = new Upload($files);
+        $process = $newUpload->process();
+        return $process; //anywhere you are using this, decode it to get the response and status
+    }
 }
+
+$routes = new Route();
+$incomingData = $routes->getIncoming();
+
+require_once __DIR__ ."/admin.php"; //admin backend routes
+require_once __DIR__ ."/user.php"; //users frontend route
 ?>
