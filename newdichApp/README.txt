@@ -569,7 +569,47 @@ STEP 1 : INSTALL ANSOFRA GLOBALLY
 OPEN YOUR TERMINAL AND RUN:
     composer global require newdich/ansofra
 
-STEP 2 : CONFIRM ANSOFRA IS INSTALLED
+STEP 2 : ADD COMPOSER's GLOBAL bin TO PATH
+    ON LINUX(UBUNTU,KALI,DEBIAN BASED)
+        echo 'export PATH="$HOME/.config/composer/vendor/bin:$PATH"' >> ~/.bashrc
+        THEN RELOAD THE CONFIGURATION
+        source ~/.bashrc
+    ON WINDOWS, IF YOU ARE USING GIT BASH
+        echo 'export PATH="$HOME/.config/composer/vendor/bin:$PATH"' >> ~/.bashrc
+        THEN RELOAD THE CONFIGURATION
+        source ~/.bashrc
+    ON WINDOWS, IF YOU ARE USIGN POWERSHELL
+        -First, find the Composer global directory:
+            composer global config bin-dir --absolute
+        -Then add the returned directory to your user PATH:
+            $composerBin = composer global config bin-dir --absolute
+            $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+
+            if (($userPath -split ';') -notcontains $composerBin) {
+                [Environment]::SetEnvironmentVariable(
+                    "Path",
+                    "$userPath;$composerBin",
+                    "User"
+                )
+            }
+        -Close and reopen PowerShell.
+        -Test ansofra
+            ansofra --version
+    ON MACOS
+        -Find Composer's global binary directory(Open Terminal and run):
+            composer global config bin-dir --absolute
+            Note: It should return something similar to:
+            /Users/yourusername/.composer/vendor/bin
+        -Add it permanently to your PATH
+            echo 'export PATH="$(composer global config bin-dir --absolute):$PATH"' >> ~/.zshrc
+        -Reload your shell configuration
+            source ~/.zshrc
+        -Test ansofra
+            ansofra --version
+        
+    
+
+STEP 3 : CONFIRM ANSOFRA IS INSTALLED
 TO CONFIRM IT'S INSTALLED, OPEN YOUR TERMINAL AND RUN
     ansofra --version
 YOU SHOULD SEE SOMETHING LIKE: ANSOFRA BY NEWDICH TECHNOLOGY

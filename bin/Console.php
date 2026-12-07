@@ -3,7 +3,7 @@ namespace Ansofra\Bin;
 
 class Console
 {
-    protected string $version = 'v3.3.3';
+    protected string $version = 'v3.3.4';
 
     public function run(array $argv)
     {
@@ -97,7 +97,7 @@ LOGO;
     {
         $port = 8000;
         $host = 'localhost';
-        $publicPath = getcwd() . '/public';
+        $publicPath = getcwd() . '/ansofra/public';
 
         if (!is_dir($publicPath)) {
             echo "Public directory not found: $publicPath\n";
