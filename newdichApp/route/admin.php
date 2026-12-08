@@ -1,6 +1,6 @@
 <?php
 if($url === $adminArea."/run_migration"){
-    echo $route->srcController("runMigration", $incomingData);
+    echo $routes->srcController("runMigration", $incomingData);
     //require_once __DIR__ . $appController."/GenerateDocsController.php";
     exit;
     //require_once __DIR__ . $srcController."/RunMigration.php";
@@ -9,7 +9,7 @@ if($url === $adminArea."/run_migration"){
 
 //for generating SWAGGER DOCUMENTATION
 elseif($url === $adminArea."/generate/docs" || $url === $adminArea."/generate/docs"."/"){
-    echo $route->srcController("generateDocsController", $incomingData);
+    echo $routes->srcController("generateDocsController", $incomingData);
     //require_once __DIR__ . $appController."/GenerateDocsController.php";
     exit;
 }
@@ -21,7 +21,7 @@ elseif($url === $adminArea."/upload" || $url === $adminArea."/upload"."/"){
     if($checkUpload["status"] ==="success"){
         $fileNames = $checkUpload["response"]; //the response returns an array of the names of the files that was uploaded
         //upload was successful, you can proceed with other processing
-        echo $route->srcController("the_method_of_the_controller", $incomingData);
+        echo $routes->srcController("the_method_of_the_controller", $incomingData);
         exit;
     }
     else{

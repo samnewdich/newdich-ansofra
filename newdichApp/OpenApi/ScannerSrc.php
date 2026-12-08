@@ -1,9 +1,8 @@
-
 <?php
 namespace NewdichOpenApi;
 use OpenApi\Generator;
 
-class Scanner
+class ScannerSrc
 {
     private string $controllerPath;
     private string $outputPath;
@@ -25,11 +24,21 @@ class Scanner
 
             $json = $openapi->toJson();
 
-            file_put_contents($this->outputPath, $json);
+            $directory = dirname($this->outputPath);
+
+            if (!is_dir($directory)) {
+                mkdir($directory, 0755, true);
+            }
+
+            if (file_put_contents($this->outputPath, $json) === false) {
+                throw new \RuntimeException(
+                    "Unable to write OpenAPI documentation."
+                );
+            }
 
             return [
                 "status" => "success",
-                "message" => "OpenAPI (SRC) documentation generated successfully."
+                "message" => "OpenAPI documentation generated successfully."
             ];
 
         } catch (\Throwable $e) {

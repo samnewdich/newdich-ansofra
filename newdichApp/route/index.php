@@ -3,10 +3,9 @@ namespace NewdichRoute;
 use NewdichSchema\Settings;
 use NewdichDto\AnsofraDto;
 use OpenApi\Annotations as OA;
-use NewdichControllerApp\Index;
+use NewdichControllerApp\IndexApp;
 use NewdichControllerSrc\IndexSrc;
 use NewdichFiles\Upload;
-use NewdichSchema\Settings;
 
 $serverDir = $_SERVER["DOCUMENT_ROOT"]; //server directory
 $docRoot = Settings::DOC_ROOT;
@@ -38,7 +37,7 @@ $adminArea = $docRoot . $rootDir ."/apiadmin"; //the area that only admin can ac
 
 class Route{
     public function appController($route_calling, $others=""){
-        $eachController = new Index();
+        $eachController = new IndexApp();
         return $eachController->$route_calling($others);
     }
 
@@ -51,7 +50,13 @@ class Route{
     
     public function getIncoming()
     {
-        $allowedOrigins = Settings::ALLOWED_ORIGINS;
+        $origins = getenv(Settings::ALLOWED_ORIGINS);
+
+        $allowedOrigins = json_decode($origins ?: '[]', true);
+
+        if (!is_array($allowedOrigins)) {
+            $allowedOrigins = [];
+        }
 
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 

@@ -6,8 +6,9 @@ use NewdichMiddleware\Index;
 use NewdichAuth\Authentication;
 use NewdichSrc\Query\Login;
 use NewdichAuth\Authorization;
+use OpenApi\Annotations as OA;
 
-class Index{
+class IndexSrc{
     //annotations here
     public function generateDocsController($incomingData){
         //$incomingData is in array format
@@ -78,7 +79,7 @@ class Index{
             $incomingPassword = $incoming["password"];
             $checkPwd = $newMiddleware->verifyHash($incomingPassword, $passwordHash);
             if(!$checkPwd || $checkPwd === false || $checkPwd ==="" || $checkPwd ===null){
-                return return json_encode(
+                return json_encode(
                     [
                         "status"=>"failed", 
                         "response"=>"incorrect password"

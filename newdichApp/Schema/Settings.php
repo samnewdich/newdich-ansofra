@@ -59,5 +59,10 @@ class Settings{
     //for exchangerateapi
     public const EXCHANGERATE_APIKEY = EXCHANGERATE_APIKEY;
     public const EXCHANGERATE_LINK = EXCHANGERATE_LINK;
+
+    //for google
+    public const GOOGLE_CLIENT_ID = GOOGLE_CLIENT_ID;
+    public const GOOGLE_CLIENT_SECRET = GOOGLE_CLIENT_SECRET;
+    public const GOOGLE_REDIRECT_URI = GOOGLE_REDIRECT_URI;
 }
 ?>

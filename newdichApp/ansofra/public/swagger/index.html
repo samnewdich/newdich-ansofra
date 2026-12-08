@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ansofra App Endpoints & Documentation</title>
-    <link rel="stylesheet" href="dist/swagger-ui.css" />
+    <!-- IN PRODUCTION REMOVE THE /ansofra -->
+    <link rel="stylesheet" href="/ansofra/public/swagger/dist/swagger-ui.css" />
 </head>
 <body>
     <div id="swagger-ui"></div>
-    <script src="dist/swagger-ui-bundle.js"></script>
+    <!-- IN PRODUCTION REMOVE THE /ansofra -->
+    <script src="/ansofra/public/swagger/dist/swagger-ui-bundle.js"></script>
     <script>
         const ui = SwaggerUIBundle({
-            url:"docs/newdichapp.json",
+            //IN PRODUCTION REMOVE THE /ansofra
+            url:"/ansofra/public/swagger/docs/newdichapp.json",
             dom_id:'#swagger-ui'
         });
     </script>

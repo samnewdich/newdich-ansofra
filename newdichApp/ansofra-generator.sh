@@ -20,6 +20,7 @@
   --exclude README.txt \
   --exclude nodejs \
   --exclude ansofra \
+  --exclude OpenApi \
   src/
 
 
@@ -45,4 +46,5 @@
   --exclude README.txt \
   --exclude nodejs \
   --exclude ansofra \
+  --exclude OpenApi \
   app/

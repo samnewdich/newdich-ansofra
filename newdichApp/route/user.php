@@ -1,11 +1,11 @@
 <?php
-if($url === $usersArea || $url === $usersArea . "/"){
-    require_once __DIR__ . $appController."/AppLanding.php";
+if($url === $usersArea || $url === $usersArea . "/" || $url === $usersArea."/index" || $url === $usersArea."/index"."/" || $url === $usersArea."/ansofra" || $url === $usersArea."/ansofra"."/" || $url === "/ansofra" || $url === "/ansofra"."/"){
+    require_once __DIR__ . "/../ansofra/public/swagger/index.html";
     exit();
 }
 //for generating SWAGGER DOCUMENTATION
 elseif($url === $usersArea."/generate/docs" || $url === $usersArea."/generate/docs"."/"){
-    echo $route->appController("generateDocsController", $incomingData);
+    echo $routes->appController("generateDocsController", $incomingData);
     //require_once __DIR__ . $appController."/GenerateDocsController.php";
     exit;
 }
@@ -17,7 +17,7 @@ elseif($url === $usersArea."/upload" || $url === $usersArea."/upload"."/"){
     if($checkUpload["status"] ==="success"){
         $fileNames = $checkUpload["response"]; //the response returns an array of the names of the files that was uploaded
         //upload was successful, you can proceed with other processing
-        echo $route->appController("the_method_of_the_controller", $incomingData);
+        echo $routes->appController("the_method_of_the_controller", $incomingData);
         exit;
     }
     else{
@@ -31,13 +31,13 @@ elseif($url === $usersArea."/upload" || $url === $usersArea."/upload"."/"){
 //if a route requires authorization, call the authorizationController() method on it
 //example for authentication
 elseif($url === $usersArea."/login" || $url === $usersArea."/login"."/"){
-    echo $route->appController("authenticationController", $incomingData);
+    echo $routes->appController("authenticationController", $incomingData);
     exit;
 }
 
 //example for authorization
 elseif($url === $usersArea."/dashboard" || $url === $usersArea."/dashboard"."/"){
-    $authRes = $route->appController("authorizationController", $incomingData);
+    $authRes = $routes->appController("authorizationController", $incomingData);
     $authResDecode = json_decode($authRes, true);
     if($authResDecode["status"] ==="success"){
         //you can now call the other controller methods you want to.
