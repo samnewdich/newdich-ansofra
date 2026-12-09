@@ -3,7 +3,7 @@ namespace Ansofra\Bin;
 
 class Console
 {
-    protected string $version = 'v3.3.5';
+    protected string $version = 'v3.3.6';
 
     public function run(array $argv)
     {

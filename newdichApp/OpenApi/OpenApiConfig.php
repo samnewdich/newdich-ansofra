@@ -5,7 +5,7 @@ namespace NewdichOpenApi;
 /**
  * @OA\Info(
  *     title="ANSOFRA API by Newdich Technology",
- *     version="3.3.4",
+ *     version="3.3.6",
  *     description="ANSOFRA API Documentation"
  * )
  *
