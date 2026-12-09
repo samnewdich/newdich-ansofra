@@ -1,3 +1,642 @@
 {
-    "openapi": "3.0.0"
+    "openapi": "3.0.0",
+    "info": {
+        "title": "ANSOFRA API by Newdich Technology",
+        "description": "ANSOFRA API Documentation",
+        "version": "3.3.4"
+    },
+    "servers": [
+        {
+            "url": "https://api.example.com",
+            "description": "This API endpoint is built with ANSOFRA by Newdich Technology"
+        }
+    ],
+    "paths": {
+        "/api/auth/authenticate": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to authenticate users",
+                "operationId": "33fbb395cb4ec3072c60ac2eb4a23c19",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/authorize": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to authorize users",
+                "operationId": "437d273ed4771191b6e055b7da5330dc",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "token"
+                                ],
+                                "properties": {
+                                    "token": {
+                                        "type": "string",
+                                        "example": "authenticated token"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "authorization successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users login",
+                "operationId": "f8c23bf650b0714b6a046840a6833e22",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/googlelogin": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users login with Google",
+                "operationId": "8b0660dbaa54f11c653e2a970f43ad07",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "1234"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/applelogin": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users login with Apple",
+                "operationId": "619706242dfd8b6b6a6f4961d19b8709",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "1234"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/2fa": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users login with two factor authentication",
+                "operationId": "127a73c0b7e28eac26b366f86269ba14",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "1234"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/2fa/verify": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to verify 2fa code for users login",
+                "operationId": "8f8f30e44decc2335f01d25aff307dda",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/2fainit": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users to initialize 2fa",
+                "operationId": "8c987f5c01a1f88b1fbe65902e95bb3b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/2fainit/verify": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint for users to verify 2fa init",
+                "operationId": "c6aec48720562b7ccbce7ffeaa9819b8",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to register a new user",
+                "operationId": "a2fa7b01f3f54007f8e9147d78cf629a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "userStrongPassword"
+                                    },
+                                    "deviceId": {
+                                        "type": "string",
+                                        "example": "android_samsung_s5"
+                                    },
+                                    "twoFactorCode": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/validate/email": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to validate user email",
+                "operationId": "b599ea510994a5c556bfec77381f3005",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Email Validation Successful"
+                    }
+                }
+            }
+        },
+        "/api/auth/validate/phone": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Call this endpoint to validate user phone number",
+                "operationId": "a6f6fbdcd36ba35151ddc1e72d6a25ef",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "phone"
+                                ],
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "2348033333333"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Phone Validation Successful"
+                    }
+                }
+            }
+        },
+        "/api/kyc/start": {
+            "post": {
+                "tags": [
+                    "KYC"
+                ],
+                "summary": "Call this endpoint to start users KYC",
+                "operationId": "ac85a9a160be7174cf5d82b6e3f6ef1f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kyc Started"
+                    }
+                }
+            }
+        },
+        "/api/kyc/status": {
+            "post": {
+                "tags": [
+                    "KYC"
+                ],
+                "summary": "Call this endpoint to check users KYC status",
+                "operationId": "47a05509ce778c38a1e28c903b4f2d6b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "verified"
+                    }
+                }
+            }
+        },
+        "/api/kyc/webhook": {
+            "post": {
+                "tags": [
+                    "KYC"
+                ],
+                "summary": "This endpoint is the KYC webhook to the provider",
+                "operationId": "9ff2877e7fc31d840b11236dab43b5bd",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "useremail@gmail.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kyc updated"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "KYC",
+            "description": "KYC"
+        }
+    ]
 }
