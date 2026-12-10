@@ -2,8 +2,8 @@
 namespace NewdichSchema;
 
 class Platform{
-    public const USERS ="users";
-    public const USERS_COLUMNS =[
+    public const USERS_TABLE ="users";
+    public const USERS_TABLE_COLUMNS =[
         "users_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY",
         "email VARCHAR(255) NOT NULL",
         "fullname VARCHAR(255)",
@@ -24,8 +24,8 @@ class Platform{
         "tax_id VARCHAR(255)"
     ];
 
-    public const ADMINS ="admins";
-    public const ADMINS_COLUMNS =[
+    public const ADMINS_TABLE ="admins";
+    public const ADMINS_TABLE_COLUMNS =[
         "admins_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY",
         "email VARCHAR(255) NOT NULL",
         "fullname VARCHAR(255) NOT NULL",

@@ -48,9 +48,9 @@ class Route{
 
 
     
-    public function getIncoming()
+    public function getIncoming(): array
     {
-        $origins = getenv(Settings::ALLOWED_ORIGINS);
+        $origins = Settings::ALLOWED_ORIGINS;
 
         $allowedOrigins = json_decode($origins ?: '[]', true);
 
@@ -60,42 +60,50 @@ class Route{
 
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
+        header("Vary: Origin");
+
         if (in_array($origin, $allowedOrigins, true)) {
             header("Access-Control-Allow-Origin: {$origin}");
             header("Access-Control-Allow-Credentials: true");
-            header("Vary: Origin");
         }
 
         header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
 
-        $method = $_SERVER['REQUEST_METHOD'];
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
         if ($method === 'OPTIONS') {
             http_response_code(204);
             exit;
         }
 
+        $incoming = [];
+
         if ($method === 'GET') {
+
             $incoming = $_GET;
-        } elseif (
-            $method === 'POST' ||
-            $method === 'PUT' ||
-            $method === 'PATCH' ||
-            $method === 'DELETE'
-        ) {
-            $incoming = json_decode(
-                file_get_contents("php://input"),
-                true
-            );
-            $incoming = is_array($incoming) ? $incoming : $_POST;
+
+        } elseif (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
+
+            $body = json_decode(file_get_contents('php://input'), true);
+
+            $incoming = is_array($body) ? $body : $_POST;
+
         } elseif ($method === 'HEAD') {
+
             $incoming = [];
+
         } else {
+
             http_response_code(405);
+
+            header('Content-Type: application/json');
+
             echo json_encode([
                 "status" => "failed",
                 "response" => "Method not allowed"
-            ], JSON_PRETTY_PRINT);
+            ]);
+
             exit;
         }
 
