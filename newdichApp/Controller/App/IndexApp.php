@@ -20,6 +20,87 @@ class IndexApp{
 
 
 
+
+
+
+    //sample usage of a controller that uses the secured enspoint
+    /**
+     * @OA\Put(
+     *     path="/api/creator/update",
+     *     summary="Update creator profile",
+     *     tags={"Creator"},
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"email"},
+     *             @OA\Property(
+     *                 property="email",
+     *                 type="string",
+     *                 example="useremail@gmail.com"
+     *             ),
+     *             @OA\Property(
+     *                 property="fullname",
+     *                 type="string",
+     *                 example="Johnny Tech"
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Updated successfully"
+     *     ),
+     *     @OA\Response(
+     *         response=401,
+     *         description="Unauthorized - Invalid or missing access token"
+     *     ),
+     *     @OA\Response(
+     *         response=403,
+     *         description="Forbidden"
+     *     )
+     * )
+     */
+
+
+    //The frontend should send something like:
+    // const response = await fetch("/api/creator/update", {
+    //     method: "PUT",
+    //     headers: {
+    //         "Content-Type": "application/json",
+    //         "Authorization": `Bearer ${accessToken}`
+    //     },
+    //     body: JSON.stringify({
+    //         email: "useremail@gmail.com",
+    //         firstname: "Samuel",
+    //         lastname: "Idebi"
+    //     })
+    // });
+    public function updateController($incomingData){
+        $newIndex = new Index();
+        $newData = [];
+        foreach($incomingData as $k => $v){
+            if ($k === "password") {
+                $newData[$k] = $v;
+            } else {
+                $newData[$k] = $newIndex->cleanData($v);
+            }
+        }
+
+        //authorize the user first
+        $checkauth = $this->authorizeController();
+        $checkauthDec = json_decode($checkauth, true);
+        if($checkauthDec["status"] ==="success"){
+            $userIdStored = $checkauthDec["response"]["user_id"];
+            $roleStored = $checkauthDec["response"]["role"];
+            //your code contines
+        }
+        else{
+            return $checkauth;
+        }
+    }
+
+
+
     /**
      * @OA\Post(
      *     path="/api/login",
