@@ -28,87 +28,30 @@ class IndexApp{
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             required={"email","password"},
+     *             required={"email","role"},
      *             @OA\Property(
      *                 property="email",
      *                 type="string",
      *                 example="useremail@gmail.com"
      *             ),
      *             @OA\Property(
-     *                 property="password",
+     *                 property="role",
      *                 type="string",
-     *                 example="userStrongPassword"
-     *             ),
-     *             @OA\Property(
-     *                 property="deviceId",
-     *                 type="string",
-     *                 example="android_samsung_s5"
-     *             ),
-     *             @OA\Property(
-     *                 property="otp",
-     *                 type="string",
-     *                 example="1234"
-     *             ),
-     *             @OA\Property(
-     *                 property="twoFactorCode",
-     *                 type="string",
-     *                 example="123456"
+     *                 example="role_to_assign_e.g user"
      *             )
      *         )
      *     ),
      *     @OA\Response(
      *         response=200,
-     *         description="Login Successful"
+     *         description="Authenticated successfully"
      *     )
      * )
      */
-    public function authenticationController($incoming){
-        //$incoming = json_decode(file_get_contents("php://input"), true);
-        $newdto = new AnsofraDto($incoming);
-        $newMiddleware = new Index();
-        $newLogin = new Login($newdto, $newMiddleware);
-
-        $newLoginProcess = $newLogin->process();
-        $newLoginRes = json_decode($newLoginProcess, true);
-
-        if($newLoginRes["status"] ==="success"){
-            //note
-            //checking password hash, and every other logic should happen inside business logic, not controller
-            //hash the password
-            $userData = $newLoginRes["response"];
-            $passwordHash = $userData["password"];
-            $incomingPassword = $incoming["password"];
-            $checkPwd = $newMiddleware->verifyHash($incomingPassword, $passwordHash);
-            if(!$checkPwd || $checkPwd === false || $checkPwd ==="" || $checkPwd ===null){
-                return json_encode(
-                    [
-                        "status"=>"failed", 
-                        "response"=>"incorrect password"
-                    ], JSON_PRETTY_PRINT);
-            }
-
-            //Now authenticate the user via JWT
-            $newAuth = new Authentication();
-
-            $auth = $newAuth->auth(
-                $newMiddleware->cleanData($incoming["email"]), 'user'
-            );
-
-            $authRes = json_decode($auth, true);
-
-            if($authRes["status"] ==="success"){
-                return json_encode(
-                    [
-                        "status"=>"success", 
-                        "response"=>$newLoginRes["response"]
-                    ], JSON_PRETTY_PRINT);
-            }
-            else{
-                return $auth;
-            }
-        }
-
-        return $newLoginProcess;
+    public function authenticationController($email, $role){
+        //Now authenticate the user via JWT
+        $newAuth = new Authentication();
+        $auth = $newAuth->auth($email, $role);
+        return $auth;
     }
 
 
